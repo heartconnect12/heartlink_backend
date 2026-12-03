@@ -21,13 +21,13 @@ function loadConfig() {
   let platformPublicKeyPem = normalizePem(process.env.TOPPAY_PLAT_PUBLIC_KEY, 'public');
   let usingEphemeralKeys = false;
 
+  if (!privateKeyPem && isProd) {
+    throw new Error('TOPPAY_PRIVATE_KEY must be configured in production.');
+  }
+
   if (!privateKeyPem || !platformPublicKeyPem) {
-    if (isProd) {
-      throw new Error(
-        'TOPPAY_PRIVATE_KEY and TOPPAY_PLAT_PUBLIC_KEY must be configured in production.'
-      );
-    }
-    // Generate ephemeral dev keys so the server boots cleanly for local testing
+    // Generate ephemeral keys for missing key(s) so the server boots cleanly
+    // (if TOPPAY_PLAT_PUBLIC_KEY is missing, signature verification fails closed until configured)
     const pair = crypto.generateKeyPairSync('rsa', {
       modulusLength: 2048,
       publicKeyEncoding: { type: 'spki', format: 'pem' },

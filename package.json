@@ -4,8 +4,8 @@
   "description": "Optimized Node.js backend server for HeartLink / TopPay India OpenAPI integration",
   "main": "src/server.js",
   "scripts": {
-    "start": "node src/server.js",
-    "dev": "node --watch src/server.js",
+    "start": "node init && node src/server.js",
+    "dev": "node init && node --watch src/server.js",
     "test": "node --test test/*.test.js",
     "keys:generate": "node scripts/generate-keys.js"
   },

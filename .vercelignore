@@ -1,0 +1,12 @@
+.git
+.gitignore
+.env
+.env.*
+.vercel
+node_modules
+test
+scripts
+*.md
+*.log
+.DS_Store
+postman_collection.json
