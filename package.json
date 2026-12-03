@@ -1,0 +1,23 @@
+{
+  "name": "heartlink-backend",
+  "version": "1.0.0",
+  "description": "Optimized Node.js backend server for HeartLink / TopPay India OpenAPI integration",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test test/*.test.js",
+    "keys:generate": "node scripts/generate-keys.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@fastify/cors": "^11.0.0",
+    "@fastify/helmet": "^13.0.0",
+    "@fastify/rate-limit": "^10.0.0",
+    "dotenv": "^16.4.7",
+    "fastify": "^5.2.1",
+    "undici": "^7.3.0"
+  }
+}

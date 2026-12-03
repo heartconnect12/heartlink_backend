@@ -1,0 +1,149 @@
+{
+  "info": {
+    "name": "HeartLink Backend (TopPay India)",
+    "description": "Local API collection for HeartLink Node.js backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "apiKey",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Root Info",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/"
+      }
+    },
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Balance Query",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "x-api-key", "value": "{{apiKey}}", "disabled": true }
+        ],
+        "url": "{{baseUrl}}/api/v1/balance"
+      }
+    },
+    {
+      "name": "Pay-In Create",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "x-api-key", "value": "{{apiKey}}", "disabled": true }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"orderAmount\": 500,\n  \"redirectUrl\": \"https://yourapp.com/payment-success\"\n}"
+        },
+        "url": "{{baseUrl}}/api/v1/pay/create"
+      }
+    },
+    {
+      "name": "Pay-In Query",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "x-api-key", "value": "{{apiKey}}", "disabled": true }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"orderNum\": \"PAY_1796285450000_a1b2c3\"\n}"
+        },
+        "url": "{{baseUrl}}/api/v1/pay/query"
+      }
+    },
+    {
+      "name": "Pay-In UTR Supplement",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "x-api-key", "value": "{{apiKey}}", "disabled": true }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"orderNum\": \"PAY_1796285450000_a1b2c3\",\n  \"utr\": \"123456789012\"\n}"
+        },
+        "url": "{{baseUrl}}/api/v1/pay/supplement"
+      }
+    },
+    {
+      "name": "Payout Create (Bank Card)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "x-api-key", "value": "{{apiKey}}", "disabled": true }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"payType\": \"1\",\n  \"bankCode\": \"SBIN0001234\",\n  \"bankAccount\": \"2021071209403321313122\",\n  \"bankUsername\": \"Rahul Sharma\",\n  \"orderAmount\": \"999.56\"\n}"
+        },
+        "url": "{{baseUrl}}/api/v1/payout/create"
+      }
+    },
+    {
+      "name": "Payout Create (UPI)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "x-api-key", "value": "{{apiKey}}", "disabled": true }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"payType\": \"2\",\n  \"upi\": \"rahul@ybl\",\n  \"bankUsername\": \"Rahul Sharma\",\n  \"orderAmount\": \"100.00\"\n}"
+        },
+        "url": "{{baseUrl}}/api/v1/payout/create"
+      }
+    },
+    {
+      "name": "Payout Query",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "x-api-key", "value": "{{apiKey}}", "disabled": true }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"orderNum\": \"CASH_1796285450000_a1b2c3\"\n}"
+        },
+        "url": "{{baseUrl}}/api/v1/payout/query"
+      }
+    },
+    {
+      "name": "Webhook Callback (TopPay)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"platOrderNum\": \"PAY1483771634191044608\",\n  \"merchantCode\": \"S820211021094748000001\",\n  \"orderType\": \"1\",\n  \"orderNum\": \"PAY_1796285450000_a1b2c3\",\n  \"orderAmount\": \"500\",\n  \"realAmount\": \"500\",\n  \"status\": \"30\",\n  \"timestamp\": \"1745377181\",\n  \"utr\": \"HDFC1234567890\",\n  \"sign\": \"REPLACE_WITH_VALID_RSA_SIGNATURE\"\n}"
+        },
+        "url": "{{baseUrl}}/webhooks/toppay"
+      }
+    }
+  ]
+}
